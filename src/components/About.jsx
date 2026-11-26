@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { User, Award, Code, CheckCircle2, Zap, Layers, Palette, Terminal } from 'lucide-react';
+import { User, Zap, Palette, Terminal } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { playCyberSound } from '../utils/sound';
 
@@ -15,9 +15,9 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="about" className="relative scroll-mt-16 sm:scroll-mt-20 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section Header */}
-      <div className="flex flex-col items-center text-center mb-16">
+      <div className="flex flex-col items-center text-center mb-10 sm:mb-16">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#2c67ed]/40 bg-[#0b1124] text-xs font-mono text-[#00f0ff] mb-3 shadow-[0_0_12px_rgba(44,103,237,0.3)]">
           <Terminal className="w-3.5 h-3.5 text-[#2c67ed]" />
           <span>PROFIL // TENTANG_DEVELOPER</span>
@@ -32,34 +32,32 @@ export default function About() {
       </div>
 
       {/* Main About Layout: Profile Photo + Narrative */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
-
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-14 sm:mb-20">
         {/* Profile Photo with Cyberpunk Glowing Avatar Frame */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
           className="lg:col-span-5 flex justify-center"
         >
           <div className="relative group">
-            {/* Holographic Glowing Outer Rings */}
-            <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-[#2c67ed] via-[#00f0ff] to-[#ff007f] opacity-40 blur-xl group-hover:opacity-70 transition-opacity duration-500 animate-pulse-slow" />
+            {/* Holographic Glowing Outer Ring (blur on desktop, crisp shadow on mobile) */}
+            <div className="hidden sm:block absolute -inset-4 rounded-3xl bg-gradient-to-r from-[#2c67ed] via-[#00f0ff] to-[#ff007f] opacity-35 blur-xl group-hover:opacity-65 transition-opacity duration-500 animate-pulse-slow" />
 
             {/* Rotating Cyber Ring */}
-            <div className="absolute -inset-3 rounded-3xl border-2 border-dashed border-[#00f0ff]/40 animate-spin-slow pointer-events-none" />
+            <div className="hidden sm:block absolute -inset-3 rounded-3xl border-2 border-dashed border-[#00f0ff]/40 animate-spin-slow pointer-events-none" />
 
             {/* Avatar Frame Container */}
-            <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-2xl overflow-hidden border-2 border-[#2c67ed] bg-[#0c1224] shadow-[0_0_30px_rgba(44,103,237,0.5)]">
-              {/* Photo Image */}
+            <div className="relative w-56 h-56 sm:w-80 sm:h-80 rounded-2xl overflow-hidden border-2 border-[#2c67ed] bg-[#0c1224] shadow-[0_0_25px_rgba(44,103,237,0.45)]">
               <img
                 src={personal.avatar}
                 alt={personal.name}
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = './assets/profile1.png';
-                }}
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-all duration-500"
+                width={320}
+                height={320}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
               />
 
               {/* Cyber Scanline on Avatar */}
@@ -67,7 +65,7 @@ export default function About() {
               <div className="scanline" />
 
               {/* Cyber HUD Corner Badges */}
-              <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-[#090e1f]/90 backdrop-blur-md border border-[#2c67ed]/60 flex items-center justify-between">
+              <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 px-3 py-2 rounded-xl bg-[#090e1f]/95 border border-[#2c67ed]/60 flex items-center justify-between">
                 <div>
                   <div className="font-heading text-xs font-bold text-white tracking-wider">
                     {personal.name}
@@ -88,22 +86,22 @@ export default function About() {
 
         {/* Narrative & Philosophy */}
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="lg:col-span-7 space-y-6"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="lg:col-span-7 space-y-5 sm:space-y-6"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#2c67ed]/15 border border-[#2c67ed]/40 text-[#2c67ed] font-mono text-xs">
             <User className="w-3.5 h-3.5" />
             <span>RINGKASAN_PROFIL // NAJIY</span>
           </div>
 
-          <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white leading-snug">
+          <h3 className="font-heading text-xl sm:text-3xl font-bold text-white leading-snug">
             Membangun Pengalaman Web Fungsional dengan Sentuhan <span className="text-[#00f0ff]">Cyberpunk</span> & Ketelitian Kode
           </h3>
 
-          <p className="text-slate-300 text-base leading-relaxed">
+          <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
             Halo! Saya <strong>{personal.name}</strong>, seorang developer yang bersemangat dalam menjembatani kebutuhan fungsional dengan antarmuka digital modern. Berpengalaman mengembangkan sistem berbasis <strong>PHP & MySQL</strong> serta aplikasi web interaktif menggunakan <strong>React</strong> dan <strong>Tailwind CSS</strong>.
           </p>
 
@@ -112,64 +110,63 @@ export default function About() {
           </p>
 
           {/* Quick Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div className="p-4 rounded-xl border border-slate-800 bg-[#0c1224]/80 hover:border-[#2c67ed]/60 transition-all">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-1">
+            <div className="p-4 rounded-xl border border-slate-800 bg-[#0c1224]/90 hover:border-[#2c67ed]/60 transition-colors">
               <div className="flex items-center gap-2.5 text-[#2c67ed] font-subheading font-bold text-base mb-1">
-                <Zap className="w-4 h-4" />
+                <Zap className="w-4 h-4 shrink-0" />
                 <span>Kecepatan & Responsivitas</span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
                 Memastikan website berjalan ringan, cepat dimuat, dan responsif di semua ukuran layar gadget.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-slate-800 bg-[#0c1224]/80 hover:border-[#00f0ff]/60 transition-all">
+            <div className="p-4 rounded-xl border border-slate-800 bg-[#0c1224]/90 hover:border-[#00f0ff]/60 transition-colors">
               <div className="flex items-center gap-2.5 text-[#00f0ff] font-subheading font-bold text-base mb-1">
-                <Palette className="w-4 h-4" />
+                <Palette className="w-4 h-4 shrink-0" />
                 <span>Estetika & Interaktivitas</span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
                 Menghadirkan transisi mikro animasi modern dan desain visual cyberpunk yang memukau.
               </p>
             </div>
           </div>
         </motion.div>
-
       </div>
 
       {/* Project Highlights Grid (Fakta Terverifikasi) */}
-      <div className="mb-20">
-        <div className="text-center mb-8">
+      <div className="mb-14 sm:mb-20">
+        <div className="text-center mb-6 sm:mb-8">
           <p className="font-mono text-xs text-[#ff007f] uppercase tracking-widest">// REKAP_KREDENSIAL</p>
-          <h3 className="font-heading text-2xl font-bold text-white mt-1">RINGKASAN PENCAPAIAN PROYEK</h3>
+          <h3 className="font-heading text-xl sm:text-2xl font-bold text-white mt-1">RINGKASAN PENCAPAIAN PROYEK</h3>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {stats.map((item, idx) => {
             const glowStyles = [
-              'border-[#2c67ed]/50 text-[#2c67ed] shadow-[0_0_20px_rgba(44,103,237,0.25)]',
-              'border-[#00f0ff]/50 text-[#00f0ff] shadow-[0_0_20px_rgba(0,240,255,0.25)]',
-              'border-[#ff007f]/50 text-[#ff007f] shadow-[0_0_20px_rgba(255,0,127,0.25)]',
-              'border-[#fcee0a]/50 text-[#fcee0a] shadow-[0_0_20px_rgba(252,238,10,0.25)]',
+              'border-[#2c67ed]/50 text-[#2c67ed] shadow-[0_0_18px_rgba(44,103,237,0.2)]',
+              'border-[#00f0ff]/50 text-[#00f0ff] shadow-[0_0_18px_rgba(0,240,255,0.2)]',
+              'border-[#ff007f]/50 text-[#ff007f] shadow-[0_0_18px_rgba(255,0,127,0.2)]',
+              'border-[#fcee0a]/50 text-[#fcee0a] shadow-[0_0_18px_rgba(252,238,10,0.2)]',
             ][idx % 4];
 
             return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
                 onMouseEnter={() => playCyberSound('hover')}
-                className={`relative p-6 rounded-2xl bg-[#0a0e1c]/80 backdrop-blur-md border ${glowStyles} flex flex-col items-center text-center group hover:-translate-y-1 transition-all duration-300`}
+                className={`relative p-4 sm:p-6 rounded-2xl bg-[#0a0e1c]/95 border ${glowStyles} flex flex-col items-center text-center group sm:hover:-translate-y-1 transition-all duration-300`}
               >
-                <div className="font-heading text-3xl sm:text-4xl md:text-5xl font-black tracking-tight group-hover:scale-110 transition-transform">
+                <div className="font-heading text-2xl sm:text-4xl md:text-5xl font-black tracking-tight group-hover:scale-105 transition-transform">
                   {item.value}
                 </div>
-                <div className="font-subheading text-base font-bold text-white mt-2">
+                <div className="font-subheading text-sm sm:text-base font-bold text-white mt-1.5 sm:mt-2">
                   {item.label}
                 </div>
-                <div className="font-mono text-xs text-slate-400 mt-1">
+                <div className="font-mono text-[11px] sm:text-xs text-slate-400 mt-1 leading-snug">
                   {item.detail}
                 </div>
                 {/* Tech Bracket Corner */}
@@ -180,9 +177,9 @@ export default function About() {
         </div>
       </div>
 
-      {/* Skills Matrix with Cyberpunk Bars */}
-      <div className="p-6 sm:p-8 rounded-3xl border border-[#2c67ed]/40 bg-[#080d1e]/80 backdrop-blur-xl shadow-cyber-card">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      {/* Skills Matrix with GPU-composited Cyberpunk Bars */}
+      <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#2c67ed]/40 bg-[#080d1e]/95 shadow-cyber-card">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <span className="font-mono text-xs text-[#00f0ff] uppercase">// TECH ARSENAL</span>
             <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">
@@ -190,7 +187,7 @@ export default function About() {
             </h3>
           </div>
 
-          {/* Skill Filter Tabs */}
+          {/* Skill Filter Tabs (wraps cleanly on narrow phones, min 44px height) */}
           <div className="flex flex-wrap gap-2">
             {skillCategories.map((cat) => (
               <button
@@ -199,10 +196,11 @@ export default function About() {
                   playCyberSound('tab');
                   setActiveSkillCategory(cat.id);
                 }}
-                className={`px-4 py-2 rounded-xl font-subheading text-sm font-semibold tracking-wider transition-all ${activeSkillCategory === cat.id
+                className={`min-h-[44px] px-3 sm:px-4 py-2 rounded-xl font-subheading text-xs sm:text-sm font-semibold tracking-wider transition-all active:scale-95 ${
+                  activeSkillCategory === cat.id
                     ? 'bg-[#2c67ed] text-white shadow-glow-blue border border-[#2c67ed]'
                     : 'bg-black/40 text-slate-400 hover:text-white border border-slate-800'
-                  }`}
+                }`}
               >
                 {cat.label} ({cat.count})
               </button>
@@ -211,10 +209,10 @@ export default function About() {
         </div>
 
         {/* Skill Bars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {skills[activeSkillCategory].map((skill, index) => (
             <div key={skill.name} className="space-y-2">
-              <div className="flex justify-between items-center text-sm font-mono">
+              <div className="flex justify-between items-center text-xs sm:text-sm font-mono">
                 <span className="text-white font-semibold flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#00f0ff]" />
                   {skill.name}
@@ -222,19 +220,22 @@ export default function About() {
                 <span className="text-[#00f0ff]">{skill.level}%</span>
               </div>
               <div className="w-full h-2.5 rounded-full bg-slate-900 border border-slate-800 overflow-hidden p-0.5">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${skill.level}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: index * 0.05 }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#2c67ed] to-[#00f0ff] shadow-[0_0_10px_#2c67ed]"
-                />
+                <div className="h-full" style={{ width: `${skill.level}%` }}>
+                  <motion.div
+                    key={`${activeSkillCategory}-${skill.name}`}
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.65, delay: index * 0.04, ease: 'easeOut' }}
+                    style={{ transformOrigin: 'left' }}
+                    className="h-full w-full rounded-full bg-gradient-to-r from-[#2c67ed] to-[#00f0ff] shadow-[0_0_8px_#2c67ed]"
+                  />
+                </div>
               </div>
             </div>
           ))}
         </div>
       </div>
-
     </section>
   );
 }

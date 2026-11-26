@@ -1,8 +1,8 @@
-import profile1Img from '../assets/profile1.png';
-import projectLilteesImg from '../assets/liltees-project.png';
-import projectSistempakarImg from '../assets/sistempakar-project.png';
-import simplestokOpnameImg from '../assets/simplestok-opname.png';
-import simpleAbsensiImg from '../assets/simpleabsensi.png';
+import profile1Img from '../assets/profile1.webp';
+import projectLilteesImg from '../assets/liltees-project.webp';
+import projectSistempakarImg from '../assets/sistempakar-project.webp';
+import simplestokOpnameImg from '../assets/simplestok-opname.webp';
+import simpleAbsensiImg from '../assets/simpleabsensi.webp';
 
 export const portfolioData = {
   personal: {

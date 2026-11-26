@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Eye, Layers, Terminal, Code2 } from 'lucide-react';
+import { ExternalLink, Github, Eye, Terminal } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { playCyberSound } from '../utils/sound';
-import ProjectModal from './ProjectModal';
+
+const ProjectModal = lazy(() => import('./ProjectModal'));
 
 export default function Portfolio() {
   const { projects } = portfolioData;
@@ -13,9 +14,8 @@ export default function Portfolio() {
   const uniqueCategories = Array.from(new Set(projects.map((p) => p.category).filter(Boolean)));
   const categories = ['All', ...uniqueCategories];
 
-  const filteredProjects = activeTab === 'All'
-    ? projects
-    : projects.filter((p) => p.category === activeTab);
+  const filteredProjects =
+    activeTab === 'All' ? projects : projects.filter((p) => p.category === activeTab);
 
   const handleTabChange = (tab) => {
     playCyberSound('tab');
@@ -28,9 +28,9 @@ export default function Portfolio() {
   };
 
   return (
-    <section id="portfolio" className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="portfolio" className="relative scroll-mt-16 sm:scroll-mt-20 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section Header */}
-      <div className="flex flex-col items-center text-center mb-14">
+      <div className="flex flex-col items-center text-center mb-10 sm:mb-14">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#2c67ed]/40 bg-[#0b1124] text-xs font-mono text-[#00f0ff] mb-3 shadow-[0_0_12px_rgba(44,103,237,0.3)]">
           <Terminal className="w-3.5 h-3.5 text-[#2c67ed]" />
           <span>PORTFOLIO // KARYA_WEB</span>
@@ -45,7 +45,7 @@ export default function Portfolio() {
       </div>
 
       {/* Category Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-14">
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 sm:mb-14">
         {categories.map((cat) => {
           const isActive = activeTab === cat;
           return (
@@ -53,10 +53,11 @@ export default function Portfolio() {
               key={cat}
               onClick={() => handleTabChange(cat)}
               onMouseEnter={() => playCyberSound('hover')}
-              className={`px-5 py-2.5 rounded-full font-heading text-xs sm:text-sm font-bold tracking-wider transition-all duration-300 relative ${isActive
-                ? 'bg-gradient-to-r from-[#2c67ed] to-[#00f0ff] text-white shadow-glow-blue border border-[#2c67ed]'
-                : 'bg-[#090e1f] text-slate-400 hover:text-white hover:bg-slate-800/80 border border-slate-800'
-                }`}
+              className={`px-5 min-h-[44px] py-2 rounded-full font-heading text-xs sm:text-sm font-bold tracking-wider transition-all duration-300 relative active:scale-95 ${
+                isActive
+                  ? 'bg-gradient-to-r from-[#2c67ed] to-[#00f0ff] text-white shadow-glow-blue border border-[#2c67ed]'
+                  : 'bg-[#090e1f] text-slate-400 hover:text-white hover:bg-slate-800/80 border border-slate-800'
+              }`}
             >
               {cat === 'All' ? 'Semua Proyek' : cat}
               {isActive && (
@@ -68,35 +69,39 @@ export default function Portfolio() {
       </div>
 
       {/* Projects Grid */}
-      <motion.div
-        layout
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-      >
-        <AnimatePresence>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, index) => (
-            <motion.div
-              layout
+            <motion.article
               key={project.id}
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.35, delay: index * 0.05 }}
               onMouseEnter={() => playCyberSound('hover')}
-              className="group relative rounded-2xl border border-[#2c67ed]/40 bg-[#090e1f]/90 backdrop-blur-xl overflow-hidden shadow-cyber-card hover:border-[#2c67ed] hover:shadow-glow-blue transition-all duration-300 flex flex-col justify-between"
+              className="group relative rounded-2xl border border-[#2c67ed]/40 bg-[#090e1f]/95 overflow-hidden shadow-cyber-card hover:border-[#2c67ed] hover:shadow-glow-blue transition-all duration-300 flex flex-col justify-between"
             >
-              {/* Card Image Banner */}
-              <div className="relative h-48 sm:h-52 overflow-hidden bg-slate-900">
+              {/* Card Image Banner (Tappable on mobile & desktop) */}
+              <button
+                type="button"
+                onClick={() => openProjectDetail(project)}
+                aria-label={`Lihat detail proyek ${project.title}`}
+                className="relative h-44 sm:h-52 w-full overflow-hidden bg-slate-900 block text-left focus:outline-none"
+              >
                 <img
                   src={project.image}
                   alt={project.title}
                   loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='100%25' height='100%25' fill='%23090e1f'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%232c67ed' font-family='monospace' font-size='18'%3E[IMAGE PREVIEW]%3C/text%3E%3C/svg%3E";
+                    e.currentTarget.src =
+                      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='100%25' height='100%25' fill='%23090e1f'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%232c67ed' font-family='monospace' font-size='18'%3E[IMAGE PREVIEW]%3C/text%3E%3C/svg%3E";
                   }}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover md:group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090e1f] via-[#090e1f]/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090e1f] via-[#090e1f]/35 to-transparent" />
                 <div className="scanline" />
 
                 {/* Category Pill Tag */}
@@ -106,30 +111,35 @@ export default function Portfolio() {
                   </span>
                 </div>
 
-                {/* Quick View Button overlay on hover */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/50 backdrop-blur-[2px]">
-                  <button
-                    onClick={() => openProjectDetail(project)}
-                    className="px-4 py-2 rounded-xl bg-[#2c67ed] text-white font-heading text-xs font-bold flex items-center gap-2 shadow-glow-blue hover:bg-[#3d7aff] transition-all transform hover:scale-105"
-                  >
+                {/* Quick View Hint Pill on Touchscreens */}
+                <div className="md:hidden absolute bottom-3 right-3">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-heading font-bold bg-[#2c67ed]/90 text-white border border-[#00f0ff]/40">
+                    <Eye className="w-3 h-3" />
+                    TAP DETAIL
+                  </span>
+                </div>
+
+                {/* Quick View Button overlay on desktop hover */}
+                <div className="hidden md:flex absolute inset-0 items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/50">
+                  <span className="px-4 py-2 rounded-xl bg-[#2c67ed] text-white font-heading text-xs font-bold flex items-center gap-2 shadow-glow-blue transition-transform group-hover:scale-105">
                     <Eye className="w-4 h-4" />
                     <span>LIHAT DETAIL</span>
-                  </button>
+                  </span>
                 </div>
-              </div>
+              </button>
 
               {/* Card Body */}
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
-                  <h3 className="font-heading text-lg font-bold text-white group-hover:text-[#00f0ff] transition-colors leading-snug">
+                  <h3 className="font-heading text-base sm:text-lg font-bold text-white group-hover:text-[#00f0ff] transition-colors leading-snug">
                     {project.title}
                   </h3>
-                  <p className="text-slate-400 text-xs sm:text-sm line-clamp-2 font-sans leading-relaxed">
+                  <p className="text-slate-300 text-xs sm:text-sm line-clamp-2 font-sans leading-relaxed">
                     {project.description}
                   </p>
                 </div>
 
-                {/* Tech Tags */}
+                {/* Tech Tags & Action Buttons */}
                 <div className="space-y-4">
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {project.tags.map((tag, tIdx) => (
@@ -142,14 +152,14 @@ export default function Portfolio() {
                     ))}
                   </div>
 
-                  {/* Action Buttons Row */}
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-800/80">
+                  {/* Action Buttons Row (44px+ touch targets) */}
+                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-800/80">
                     <button
                       onClick={() => openProjectDetail(project)}
-                      className="text-xs font-heading font-semibold text-[#00f0ff] hover:text-white flex items-center gap-1.5 transition-colors"
+                      className="min-h-[44px] px-4 rounded-xl border border-[#2c67ed]/40 bg-[#2c67ed]/15 hover:bg-[#2c67ed]/30 text-xs font-heading font-semibold text-[#00f0ff] hover:text-white flex items-center gap-2 transition-colors active:scale-95"
                     >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>DETAIL</span>
+                      <Eye className="w-4 h-4" />
+                      <span>DETAIL PROYEK</span>
                     </button>
 
                     <div className="flex items-center gap-2">
@@ -159,7 +169,8 @@ export default function Portfolio() {
                           target="_blank"
                           rel="noopener noreferrer"
                           title="GitHub Repository"
-                          className="p-2 rounded-lg border border-slate-800 hover:border-[#00f0ff] text-slate-400 hover:text-white bg-black/40 transition-colors"
+                          aria-label={`GitHub Repository ${project.title}`}
+                          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-slate-800 hover:border-[#00f0ff] text-slate-300 hover:text-white bg-black/40 transition-colors"
                         >
                           <Github className="w-4 h-4" />
                         </a>
@@ -170,7 +181,8 @@ export default function Portfolio() {
                           target="_blank"
                           rel="noopener noreferrer"
                           title="Live Demo"
-                          className="p-2 rounded-lg border border-[#2c67ed]/50 hover:border-[#2c67ed] text-[#2c67ed] hover:text-white hover:bg-[#2c67ed] transition-all shadow-[0_0_10px_rgba(44,103,237,0.3)]"
+                          aria-label={`Live Demo ${project.title}`}
+                          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-[#2c67ed]/50 hover:border-[#2c67ed] text-[#2c67ed] hover:text-white hover:bg-[#2c67ed] transition-all shadow-[0_0_10px_rgba(44,103,237,0.3)]"
                         >
                           <ExternalLink className="w-4 h-4" />
                         </a>
@@ -183,17 +195,21 @@ export default function Portfolio() {
               {/* Decorative Tech Corners */}
               <div className="absolute top-0 right-0 w-3 h-3 border-t border-r border-[#00f0ff] pointer-events-none" />
               <div className="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-[#2c67ed] pointer-events-none" />
-            </motion.div>
+            </motion.article>
           ))}
         </AnimatePresence>
-      </motion.div>
+      </div>
 
-      {/* Project Detail Modal */}
-      <ProjectModal
-        project={selectedProject}
-        isOpen={Boolean(selectedProject)}
-        onClose={() => setSelectedProject(null)}
-      />
+      {/* Lazy-loaded Project Detail Modal */}
+      {selectedProject && (
+        <Suspense fallback={null}>
+          <ProjectModal
+            project={selectedProject}
+            isOpen={Boolean(selectedProject)}
+            onClose={() => setSelectedProject(null)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }
